@@ -1,0 +1,245 @@
+[
+  {
+    "indice": 0,
+    "user_id": 1,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp_apertura": 1764308708,
+    "timestamp_cierre": 1764308755,
+    "tiempo_abierto": 47,
+    "credencial_valida": true
+  },
+  {
+    "indice": 1,
+    "user_id": 2,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp_apertura": 1764308796,
+    "timestamp_cierre": 1764308808,
+    "tiempo_abierto": 12,
+    "credencial_valida": true
+  },
+  {
+    "indice": 2,
+    "user_id": 1,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp_apertura": 1764308900,
+    "timestamp_cierre": 1764309008,
+    "tiempo_abierto": 108,
+    "credencial_valida": true
+  },
+  {
+    "indice": 3,
+    "user_id": 1,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp_apertura": 1764309511,
+    "timestamp_cierre": 1764309528,
+    "tiempo_abierto": 17,
+    "credencial_valida": true
+  },
+  {
+    "indice": 4,
+    "user_id": 2,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp_apertura": 1764310112,
+    "timestamp_cierre": 1764310132,
+    "tiempo_abierto": 20,
+    "credencial_valida": true
+  },
+  {
+    "indice": 5,
+    "user_id": 3,
+    "nombre": "Jose Miguel Gomez Morayta",
+    "timestamp_apertura": 1764352395,
+    "timestamp_cierre": 1764352600,
+    "tiempo_abierto": 205,
+    "credencial_valida": true
+  },
+  {
+    "indice": 6,
+    "user_id": 2,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp_apertura": 1764390567,
+    "timestamp_cierre": 1764390662,
+    "tiempo_abierto": 95,
+    "credencial_valida": true
+  },
+  {
+    "indice": 7,
+    "user_id": 2,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp_apertura": 1764391375,
+    "timestamp_cierre": 1764391454,
+    "tiempo_abierto": 79,
+    "credencial_valida": true
+  },
+  {
+    "indice": 8,
+    "user_id": 2,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp_apertura": 1764726435,
+    "timestamp_cierre": 1764726458,
+    "tiempo_abierto": 23,
+    "credencial_valida": true
+  },
+  {
+    "indice": 9,
+    "user_id": 2,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp_apertura": 1764726614,
+    "timestamp_cierre": 1764726649,
+    "tiempo_abierto": 35,
+    "credencial_valida": true
+  },
+  {
+    "indice": 10,
+    "user_id": 2,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp_apertura": 1764727879,
+    "timestamp_cierre": 1764728079,
+    "tiempo_abierto": 200,
+    "credencial_valida": true
+  },
+  {
+    "indice": 11,
+    "user_id": 15,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp_apertura": 1764799583,
+    "timestamp_cierre": 1764799623,
+    "tiempo_abierto": 40,
+    "credencial_valida": true
+  },
+  {
+    "indice": 12,
+    "user_id": 15,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp_apertura": 1764800097,
+    "timestamp_cierre": 1764800133,
+    "tiempo_abierto": 36,
+    "credencial_valida": true
+  },
+  {
+    "indice": 13,
+    "user_id": 1,
+    "nombre": "Eduardo Ramos",
+    "timestamp_apertura": 1764885014,
+    "timestamp_cierre": 1764885077,
+    "tiempo_abierto": 63,
+    "credencial_valida": true
+  },
+  {
+    "indice": 14,
+    "user_id": 1,
+    "nombre": "Eduardo Ramos",
+    "timestamp_apertura": 1764885107,
+    "timestamp_cierre": 1764886181,
+    "tiempo_abierto": 1074,
+    "credencial_valida": true
+  },
+  {
+    "indice": 15,
+    "user_id": 1,
+    "nombre": "Eduardo Ramos",
+    "timestamp_apertura": 1764886245,
+    "timestamp_cierre": 1764886726,
+    "tiempo_abierto": 481,
+    "credencial_valida": true
+  },
+  {
+    "indice": 16,
+    "user_id": 1,
+    "nombre": "Eduardo Ramos",
+    "timestamp_apertura": 1764886973,
+    "timestamp_cierre": 1764887005,
+    "tiempo_abierto": 32,
+    "credencial_valida": true
+  },
+  {
+    "indice": 17,
+    "user_id": 1,
+    "nombre": "Eduardo Ramos",
+    "timestamp_apertura": 1764888924,
+    "timestamp_cierre": 1764888978,
+    "tiempo_abierto": 54,
+    "credencial_valida": true
+  },
+  {
+    "indice": 18,
+    "user_id": 1,
+    "nombre": "Eduardo Ramos",
+    "timestamp_apertura": 1764910528,
+    "timestamp_cierre": 1764910575,
+    "tiempo_abierto": 47,
+    "credencial_valida": true
+  },
+  {
+    "indice": 0,
+    "user_id": 2,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp": 1764309492,
+    "razon": "Credencial no válida en blockchain",
+    "es_denegado": true
+  },
+  {
+    "indice": 1,
+    "user_id": 9,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp": 1764716124,
+    "razon": "Credencial no válida en blockchain (QR)",
+    "es_denegado": true
+  },
+  {
+    "indice": 2,
+    "user_id": 2,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp": 1764716148,
+    "razon": "Credencial no válida en blockchain (QR)",
+    "es_denegado": true
+  },
+  {
+    "indice": 3,
+    "user_id": 2,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp": 1764799080,
+    "razon": "Credencial no válida en blockchain (QR)",
+    "es_denegado": true
+  },
+  {
+    "indice": 4,
+    "user_id": 9,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp": 1764799104,
+    "razon": "Usuario sin credencial asignada",
+    "es_denegado": true
+  },
+  {
+    "indice": 5,
+    "user_id": 2,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp": 1764874764,
+    "razon": "Credencial no válida en blockchain (QR)",
+    "es_denegado": true
+  },
+  {
+    "indice": 6,
+    "user_id": 2,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp": 1764875124,
+    "razon": "Credencial no válida en blockchain (QR)",
+    "es_denegado": true
+  },
+  {
+    "indice": 7,
+    "user_id": 2,
+    "nombre": "Jaime Gibran Baez Juarez",
+    "timestamp": 1764884952,
+    "razon": "Credencial no válida en blockchain (QR)",
+    "es_denegado": true
+  },
+  {
+    "indice": 8,
+    "user_id": 20,
+    "nombre": "Fulanito P. De la Fuente",
+    "timestamp": 1764886236,
+    "razon": "Usuario sin credencial asignada",
+    "es_denegado": true
+  }
+]

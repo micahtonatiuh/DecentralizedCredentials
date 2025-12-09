@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard - Exoesqueleto</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+      <div style="display:flex;align-items:flex-start;gap:24px;">
+        <div>
+          <h1>🔐 Dashboard - Exoesqueleto</h1>
+          <p class="subtitle">Sistema de control de acceso con huella digital y blockchain</p>
+        </div>
+      </div>
+  </header>
+
+  <main>
+    <!-- Panel de Controles / Menú Principal -->
+    <section id="control-panel" class="card">
+      <h2>🔧 Panel de Control</h2>
+      <div class="control-menu">
+        <div class="menu-group">
+          <h3>👤 Gestión de Usuarios</h3>
+          <button class="menu-btn" data-action="enroll" title="Registrar nueva huella">1. Registrar usuario (enroll)</button>
+          <button class="menu-btn" data-action="delete" title="Eliminar huella">2. Eliminar usuario (delete)</button>
+        </div>
+
+        <div class="menu-group">
+          <h3>🔍 Consultas</h3>
+          <button class="menu-btn" data-action="consult" title="Consultar usuario" onclick="handleMenuAction && handleMenuAction('consult')">3. Consultar usuario</button>
+          <button class="menu-btn" data-action="list-users" title="Listar todos los usuarios" onclick="handleMenuAction && handleMenuAction('list-users')">4. Listar usuarios</button>
+        </div>
+
+        <div class="menu-group">
+          <h3>🔐 Credenciales (W3C)</h3>
+          <button class="menu-btn" data-action="show-credential" title="Mostrar detalles de credencial">5. Mostrar detalles de credencial</button>
+          <button class="menu-btn" data-action="list-credentials" title="Listar todas las credenciales">6. Listar credenciales</button>
+          <button class="menu-btn" data-action="show-qr" title="Mostrar código QR de credencial">7. Mostrar QR de credencial</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal para diálogos -->
+    <div id="modal" class="modal" style="display:none">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2 id="modal-title">Diálogo</h2>
+        <div id="modal-body"><!-- contenido dinámico --></div>
+        <div class="modal-actions">
+          <button id="modal-confirm" class="btn-primary">Confirmar</button>
+          <button id="modal-cancel" class="btn-secondary">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección: Historial de Movimientos -->
+    <section id="history-list" class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+        <h2 style="margin:0;font-size:1.4em;">📋 Historial de Movimientos</h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select id="downloadFormat" style="padding:8px 12px;border:1px solid #333333;border-radius:6px;background:#1a1a1a;color:#e0e0e0;cursor:pointer;font-size:14px;transition:all 0.3s ease;">
+            <option value="json" style="background:#1a1a1a;color:#e0e0e0;">📄 JSON</option>
+            <option value="csv" style="background:#1a1a1a;color:#e0e0e0;">📊 CSV</option>
+          </select>
+          <button id="downloadHistoryBtn" style="padding:8px 16px;background:linear-gradient(135deg, #c41e3a, #8b0000);color:white;border:none;border-radius:6px;cursor:pointer;font-weight:600;font-size:14px;transition:all 0.3s ease;box-shadow:var(--shadow-sm);">📥 Descargar</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;border-radius:8px;box-shadow:var(--shadow-sm);">
+        <table style="width:100%;border-collapse:collapse;background:#1a1a1a;color:#e0e0e0;">
+          <thead style="background:linear-gradient(135deg, #c41e3a, #8b0000);color:white;font-weight:600;position:sticky;top:0;z-index:10;">
+            <tr>
+              <th style="padding:14px 16px;text-align:left;font-size:14px;border:none;">⏰ Fecha/Hora</th>
+              <th style="padding:14px 16px;text-align:left;font-size:14px;border:none;">👤 Usuario</th>
+              <th style="padding:14px 16px;text-align:left;font-size:14px;border:none;">🔑 ID</th>
+              <th style="padding:14px 16px;text-align:left;font-size:14px;border:none;">⚙️ Acción</th>
+              <th style="padding:14px 16px;text-align:center;font-size:14px;border:none;">⏱️ Duración</th>
+            </tr>
+          </thead>
+          <tbody id="history-body" style="background:#1a1a1a;">
+            <!-- eventos dinámicos -->
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:16px;padding:12px 16px;background:linear-gradient(135deg, rgba(196, 30, 58, 0.08), rgba(139, 0, 0, 0.08));border-radius:6px;border-left:4px solid #c41e3a;color:#d4a574;font-size:0.9em;border-right:1px solid rgba(196, 30, 58, 0.2);">
+        <strong>ℹ️ Información:</strong> Los eventos se registran automáticamente. Descarga en JSON para datos completos o CSV para análisis en hojas de cálculo.
+      </div>
+    </section>
+
+    <!-- Sección de exoesqueletos eliminada por petición del usuario -->
+
+    <!-- Sección: Costos de Transacciones -->
+    <section id="costs-list" class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+        <h2 style="margin:0;font-size:1.4em;">💰 Costos de Transacciones Blockchain</h2>
+        <button id="downloadCostsBtn" style="padding:8px 16px;background:linear-gradient(135deg, #d4a574, #c4984d);color:white;border:none;border-radius:6px;cursor:pointer;font-weight:600;font-size:14px;transition:all 0.3s ease;box-shadow:var(--shadow-sm);">
+          📥 Descargar CSV
+        </button>
+      </div>
+      <div style="overflow-x:auto;border-radius:8px;box-shadow:var(--shadow-sm);">
+        <table style="width:100%;border-collapse:collapse;background:#1a1a1a;">
+          <thead style="background:linear-gradient(135deg, #d4a574, #c41e3a);color:#ffffff;font-weight:600;position:sticky;top:0;z-index:10;">
+            <tr>
+              <th style="padding:14px 16px;text-align:left;font-size:14px;border:none;">⏰ Fecha/Hora</th>
+              <th style="padding:14px 16px;text-align:left;font-size:14px;border:none;">📝 Descripción</th>
+              <th style="padding:14px 16px;text-align:right;font-size:14px;border:none;">Ξ ETH</th>
+              <th style="padding:14px 16px;text-align:right;font-size:14px;border:none;">💵 USD</th>
+              <th style="padding:14px 16px;text-align:right;font-size:14px;border:none;">💲 MXN</th>
+              <th style="padding:14px 16px;text-align:left;font-size:14px;border:none;">🔗 TX Hash</th>
+            </tr>
+          </thead>
+          <tbody id="costs-body" style="background:#1a1a1a;">
+            <!-- transacciones dinámicas -->
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+        <div style="padding:16px;background:linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(139, 0, 0, 0.1));border-radius:8px;border-left:4px solid #c41e3a;box-shadow:var(--shadow-sm);">
+          <strong style="color:#d4a574;font-size:0.9em;">Total ETH</strong>
+          <div id="summary-eth" style="font-size:1.3em;color:#e0e0e0;font-weight:bold;margin-top:6px;">0.0000 Ξ</div>
+        </div>
+        <div style="padding:16px;background:linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(139, 0, 0, 0.1));border-radius:8px;border-left:4px solid #c41e3a;box-shadow:var(--shadow-sm);">
+          <strong style="color:#d4a574;font-size:0.9em;">Total USD</strong>
+          <div id="summary-usd" style="font-size:1.3em;color:#e0e0e0;font-weight:bold;margin-top:6px;">$0.00</div>
+        </div>
+        <div style="padding:16px;background:linear-gradient(135deg, rgba(196, 30, 58, 0.1), rgba(139, 0, 0, 0.1));border-radius:8px;border-left:4px solid #c41e3a;box-shadow:var(--shadow-sm);">
+          <strong style="color:#d4a574;font-size:0.9em;">Total MXN</strong>
+          <div id="summary-mxn" style="font-size:1.3em;color:#e0e0e0;font-weight:bold;margin-top:6px;">$0.00</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding:14px 16px;background:linear-gradient(135deg, rgba(196, 30, 58, 0.08), rgba(139, 0, 0, 0.08));border-radius:6px;border-left:4px solid #c41e3a;color:#d4a574;font-size:0.9em;border-right:1px solid rgba(196, 30, 58, 0.2);">
+        <strong>ℹ️ Información:</strong> Todos los costos están en tiempo real. Descarga como CSV para auditoría y análisis de gastos en blockchain.
+      </div>
+    </section>
+
+    <!-- Controls are hidden: dashboard auto-connects to default broker and topics -->
+    <section id="controls" class="card" style="display:none">
+      <h2>Controles / Config</h2>
+      <label>Broker MQTT (WebSocket): <input id="broker" value="ws://broker.hivemq.com:8000/mqtt"></label>
+      <button id="connectBtn">Conectar</button>
+      <p class="note">Escucha: <code>/dashboard/cerradura</code>, <code>/fingerprint/cerradura</code>, <code>/resultado/cerradura</code></p>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <!-- Using repaired app file -->
+  <script src="app.clean.fixed.repaired.js"></script>
+</body>
+</html>
